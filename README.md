@@ -498,6 +498,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Most wanted: **testing the Android app o
 Ultron is free and will stay free. If it saves you time, a ⭐ on GitHub helps others find it, and a sponsorship keeps the work going.
 
 [![Sponsor Ultron](https://img.shields.io/badge/Sponsor-Ultron-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adityadudu45-cmd)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/adityadudu45)
 
 ---
 
