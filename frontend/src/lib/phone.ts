@@ -237,6 +237,10 @@ export function stopNative(): void {
 
 export const wakeOn = (): Promise<void> => invoke('plugin:ultronvoice|wakeStart').then(() => undefined, () => undefined);
 export const wakeOff = (): Promise<void> => invoke('plugin:ultronvoice|wakeStop').then(() => undefined, () => undefined);
+/** The attached Ultron line: "Yes, boss. I am here in your serve." (assets/wake.mp3). */
+export const wakeSound = (): void => {
+  void invoke('plugin:ultronvoice|wakeSound').catch(() => undefined);
+};
 export const wakeState = (): Promise<{ on: boolean; at: number }> =>
   invoke<{ on: boolean; at: number }>('plugin:ultronvoice|wakeState').then((r) => r, () => ({ on: false, at: 0 }));
 

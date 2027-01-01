@@ -4,7 +4,7 @@ import { cloudNames, errorText, openKeyPage } from '../lib/brain';
 import { describe as describePhone, deviceProfile, specOf, tier, type DeviceProfile } from '../lib/device';
 import { bestRoutes, clearOutcomes, readOutcomes, type Outcome } from '../lib/outcomes';
 import { suggestions } from '../lib/learnedRouter';
-import { onWebPhone, setWakeAlways, wakeAlways as readWakeAlways, type PhoneLink } from '../lib/phone';
+import { onWebPhone, setWakeAlways, wakeAlways as readWakeAlways, wakeState, type PhoneLink } from '../lib/phone';
 import { NOTES, type Notes } from '../lib/releaseNotes';
 import type { Settings } from '../pages/UltronPage';
 import { OtherAi, PhoneLinkSettings, WebLinkSettings } from './PhoneLink';
@@ -101,10 +101,23 @@ export function PhoneSettings(p: Props) {
 
   // "Hey Ultron" while the app is closed: WakeService.kt listens in the background.
   const [wakeAlways, setWakeAlwaysOn] = useState(() => readWakeAlways());
+  const [wakeLive, setWakeLive] = useState(false);
   const flipWakeAlways = (on: boolean) => {
     setWakeAlwaysOn(on);
     setWakeAlways(on);
+    if (on) update({ wakeWord: true }); // the wake word is the point: “Hey Ultron”, not every word
   };
+  useEffect(() => {
+    if (!wakeAlways || web) return;
+    let stop = false;
+    const tick = () => void wakeState().then((w) => { if (!stop) setWakeLive(w.on); });
+    tick();
+    const id = window.setInterval(tick, 2000);
+    return () => {
+      stop = true;
+      window.clearInterval(id);
+    };
+  }, [wakeAlways, web]);
 
   const clouds = cloudNames(link);
   const version = p.updates.mine.split('-')[0];
@@ -212,12 +225,19 @@ export function PhoneSettings(p: Props) {
             <Card>
               <Switch name="Say “Ultron” to start" now="Follow-ups within 30 seconds don’t need it" on={s.wakeWord} onFlip={(on) => update({ wakeWord: on })} />
               {!web && (
-                <Switch
-                  name="“Hey Ultron” from the home screen"
-                  now="Listens in the background; a notification stays up"
-                  on={wakeAlways}
-                  onFlip={flipWakeAlways}
-                />
+                <>
+                  <Switch
+                    name="“Hey Ultron” from the home screen"
+                    now="Listens in the background; a notification stays up"
+                    on={wakeAlways}
+                    onFlip={flipWakeAlways}
+                  />
+                  {wakeAlways && (
+                    <p className="jv-hint">
+                      {wakeLive ? 'Listening for “Hey Ultron” now.' : 'Not listening: close Ultron, then open it once.'}
+                    </p>
+                  )}
+                </>
               )}
             </Card>
           </>

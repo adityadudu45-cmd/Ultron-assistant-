@@ -193,7 +193,7 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
         using = voice?.takeIf { t.setVoice(it) == TextToSpeech.SUCCESS }
         val sex = if (using != null) male else runCatching { t.voice?.name }.getOrNull()?.let { VoiceRules.isMale(it) }
         // Ultron's voice is deep: a little below the engine's own pitch when the male voice speaks.
-        t.setPitch(if (sex == male) 0.8f else if (male) 0.75f else 1.2f)
+        t.setPitch(if (sex == male) 0.65f else if (male) 0.6f else 1.2f)
     }
 
     private fun find(t: TextToSpeech, locale: Locale, male: Boolean): Voice? {
@@ -291,6 +291,13 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
     @Command
     fun wakeStop(invoke: Invoke) {
         activity.stopService(Intent(activity, WakeService::class.java))
+        invoke.resolve()
+    }
+
+    /** The attached Ultron line ("Yes, boss. I am here in your serve."): played when "Hey Ultron" is heard on screen. */
+    @Command
+    fun wakeSound(invoke: Invoke) {
+        WakeSound.play(activity)
         invoke.resolve()
     }
 

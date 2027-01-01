@@ -3,7 +3,7 @@ import type React from 'react';
 import { useNavigate } from 'react-router';
 import { ChevronDown, Crosshair, Eye, History, LayoutGrid, Mic, MicOff, Send, Settings2, Square, X } from 'lucide-react';
 import { authHeaders, fetchUltronDiagnostics, synthesizeSpeech, transcribeAudio } from '../lib/api';
-import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, wakeAlways, wakeOn, wakeState, type Cam, type PhoneLink } from '../lib/phone';
+import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, wakeAlways, wakeOn, wakeSound as wakeLine, wakeState, type Cam, type PhoneLink } from '../lib/phone';
 import { conversation, deleteChat, MAIN, MAX_LINES, newChat, openChat, readChats, renameChat, saveTurn, setLines, switchChat, type ChatLine, type Chats } from '../lib/chats';
 import { drawSphere, fire, makeMesh } from '../lib/neuralSphere';
 import { awake, giveUp, playOut } from '../lib/awake';
@@ -1003,6 +1003,23 @@ export function UltronPage() {
     if (onNativePhone() && wakeAlways()) void wakeOn();
   }, []);
 
+  // "Hey Ultron" with the app on screen: the wake service pauses while the app is visible, so the
+  // app's own ears take over — listening, with the wake word on, until it is said.
+  useEffect(() => {
+    if (!onNativePhone() || !wakeAlways()) return;
+    const arm = () => {
+      if (document.hidden) return;
+      if (!settingsRef.current.wakeWord) update({ wakeWord: true });
+      if (phoneEarsRef.current || phaseRef.current !== 'idle') return;
+      phoneEarsRef.current = true;
+      resume();
+    };
+    arm();
+    document.addEventListener('visibilitychange', arm);
+    return () => document.removeEventListener('visibilitychange', arm);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resume]);
+
   // ----------------------------------------------------------------- speaking
   const playKokoro = useCallback(async (blob: Blob, runId: number) => {
     const ctx = ctxRef.current ?? new AudioContext();
@@ -1558,8 +1575,17 @@ export function UltronPage() {
         // FOLLOW_UP_MS of Ultron finishing a reply are heard directly.
         const awake = Date.now() < awakeRef.current;
         if (!awake && !WAKE.test(said)) return ignore('no “Ultron” wake word — turn it off in Settings to talk freely');
-        if (!awake) orbBeat('wakeAt');
-        said = said.replace(new RegExp(`^.*?${WAKE.source}[,.!?]?\\s*`, 'i'), '') || 'Yes?';
+        if (!awake) {
+          orbBeat('wakeAt');
+          if (onNativePhone()) wakeLine(); // "Yes, boss. I am here in your serve." in Ultron's own voice
+        }
+        said = said.replace(new RegExp(`^.*?${WAKE.source}[,.!?]?\\s*`, 'i'), '');
+        if (!said) {
+          // just the wake word: the line played, now listen for the task without it
+          awakeRef.current = Date.now() + FOLLOW_UP_MS;
+          setAwakeUntil(awakeRef.current);
+          return resume();
+        }
       }
       await respond(said, true);
     },

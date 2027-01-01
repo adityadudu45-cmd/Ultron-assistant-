@@ -181,32 +181,7 @@ class WakeService : Service() {
         main.postDelayed({ if (on && !appVisible) listen() }, 8000L)
     }
 
-    /** The voice the user attached: "Yes, boss. I am here in your serve." (assets/wake.mp3). */
-    private fun playGreeting() {
-        try {
-            player?.release()
-            val p = MediaPlayer()
-            try {
-                val afd = assets.openFd("wake.mp3")
-                p.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-                afd.close()
-            } catch (_: Exception) {
-                // compressed asset: copy it out first
-                val f = File(cacheDir, "wake.mp3")
-                if (!f.exists() || f.length() == 0L) assets.open("wake.mp3").use { i -> f.outputStream().use { o -> i.copyTo(o) } }
-                p.setDataSource(f.path)
-            }
-            p.setOnCompletionListener {
-                it.release()
-                if (player === it) player = null
-            }
-            p.prepare()
-            p.start()
-            player = p
-        } catch (_: Exception) {
-            player = null
-        }
-    }
+    private fun playGreeting() = WakeSound.play(this)
 
     companion object {
         private const val CHANNEL = "ultron.wake"

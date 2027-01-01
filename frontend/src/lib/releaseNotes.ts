@@ -6,6 +6,13 @@ export type Notes = { version: string; items: [title: string, text: string][] };
 
 export const NOTES: Notes[] = [
   {
+    version: '1.0.14',
+    items: [
+      ['“Hey Ultron” with the app open', 'The app now listens for the wake word on screen too, and plays Ultron’s line when it hears it.'],
+      ['Deeper voice', 'Ultron speaks in a deeper tone.'],
+    ],
+  },
+  {
     version: '1.0.13',
     items: [
       ['“Hey Ultron” from the home screen', 'Turn it on in Settings, Voice and language. Ultron listens in the background, says “Yes, boss. I am here in your serve.” and opens, listening.'],
