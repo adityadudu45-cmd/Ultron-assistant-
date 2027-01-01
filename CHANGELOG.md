@@ -60,7 +60,7 @@ your PC by QR code. Orb and humanoid looks, voice, and a camera mode with the ba
 camera, the front one or both at once. Without the PC it answers with free NVIDIA,
 OpenRouter and Google keys, or offline with Google's Gemma on the phone. Claude and
 OpenAI keys work too, but only after you switch one on and accept that it costs money.
-Test APKs are on the [releases page](https://github.com/adityadudu45-cmd/Ultron/releases).
+Test APKs are on the [releases page](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases).
 Up to 1.0.4 it also gained Pilot (taps, scrolls and types in your apps, and asks
 before it posts, sends, buys or deletes), instant commands that need no AI key,
 and weather, news, web search and memory without the PC.
@@ -293,7 +293,7 @@ logic is covered by unit tests.
 handshake failure` (the domain is community-operated and had a broken
 TLS config). The canonical installer is now served from the
 project-controlled GitHub Pages site at
-`https://adityadudu45-cmd.github.io/Ultron/install.sh`, generated from
+`https://adityadudu45-cmd.github.io/Ultron-assistant-/install.sh`, generated from
 the same `scripts/install/install.sh` at docs-build time. The README
 also documents the WSL2 path for Windows and the `uv` prerequisite
 for the desktop binary, and the installer bails early with a clear

@@ -15,7 +15,7 @@ Create the user and installation directory:
 ```bash
 sudo useradd --system --create-home --home-dir /opt/openjarvis openjarvis
 sudo -u openjarvis python3 -m venv /opt/openjarvis/.venv
-sudo -u openjarvis git clone https://github.com/adityadudu45-cmd/Ultron.git /opt/openjarvis/Ultron
+sudo -u openjarvis git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git /opt/openjarvis/Ultron
 cd /opt/openjarvis/Ultron && sudo -u openjarvis uv sync --extra server
 ```
 

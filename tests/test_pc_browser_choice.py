@@ -28,10 +28,10 @@ def test_open_website_does_not_reopen_the_same_site(monkeypatch):
 def test_click_prefers_the_link_over_the_list_holding_it(monkeypatch):
     from ultron.server import desktop_control as dc
 
-    box = dc._El("Top repositories a/OpenUltron a/zenvoy", "Group", 1, 1, False)
-    link = dc._El("a/OpenUltron", "Hyperlink", 2, 2, False)
+    box = dc._El("Top repositories a/Ultron-assistant- a/zenvoy", "Group", 1, 1, False)
+    link = dc._El("a/Ultron-assistant-", "Hyperlink", 2, 2, False)
     monkeypatch.setattr(dc, "_snapshot", lambda win, fresh=False: [box, link])
-    assert dc._find(None, "OpenUltron") is link
+    assert dc._find(None, "Ultron-assistant-") is link
 
 
 def test_mentions_of_the_users_browser_read_their_page_first():

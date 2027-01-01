@@ -46,7 +46,7 @@ review/linear-history rules. An account with repository Administration access
 can apply it once with:
 
 ```sh
-gh api --method POST repos/adityadudu45-cmd/Ultron/rulesets \
+gh api --method POST repos/adityadudu45-cmd/Ultron-assistant-/rulesets \
   --input .github/security/required-checks.json
 ```
 

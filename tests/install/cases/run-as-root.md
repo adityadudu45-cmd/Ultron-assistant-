@@ -15,7 +15,7 @@ User runs `sudo bash install.sh` or invokes the installer from a root shell.
 Re-run as the regular user (without sudo):
 
 ```bash
-curl -fsSL https://adityadudu45-cmd.github.io/Ultron/install.sh | bash
+curl -fsSL https://adityadudu45-cmd.github.io/Ultron-assistant-/install.sh | bash
 ```
 
 ## Test

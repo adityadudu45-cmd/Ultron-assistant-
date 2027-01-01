@@ -298,7 +298,7 @@ We recommend creating **one Slack app** that handles both. The App Manifest belo
 
 8. **(Optional) Set the app icon:**
    - Go to Basic Information → Display Information
-   - Upload the [Ultron icon](https://github.com/adityadudu45-cmd/Ultron/blob/main/assets/ultron-slack-icon.png)
+   - Upload the [Ultron icon](https://github.com/adityadudu45-cmd/Ultron-assistant-/blob/main/assets/ultron-slack-icon.png)
 
 ### Required Bot Token Scopes (reference)
 

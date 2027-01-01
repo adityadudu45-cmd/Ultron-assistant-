@@ -12,8 +12,8 @@ The Ultron Python SDK provides a high-level interface for interacting with local
 ## Installation
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron.git
-cd OpenUltron
+git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
+cd Ultron-assistant-
 uv sync
 ```
 

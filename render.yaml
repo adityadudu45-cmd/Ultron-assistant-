@@ -1,6 +1,6 @@
 # Render Blueprint for the Ultron FastAPI server.
 # Deploys src/ultron/server/app.py via deploy/docker/Dockerfile.
-# Apply at: https://dashboard.render.com/blueprint/new?repo=https://github.com/adityadudu45-cmd/Ultron
+# Apply at: https://dashboard.render.com/blueprint/new?repo=https://github.com/adityadudu45-cmd/Ultron-assistant-
 services:
   - type: web
     name: openjarvis-server

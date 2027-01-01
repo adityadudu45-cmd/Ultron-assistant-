@@ -8,7 +8,7 @@
 
 ### One free, open-source assistant for Windows and Android. Ask it anything out loud, or switch on **Pilot** and it uses the mouse or the touchscreen for you.
 
-> 🎉 **New: Ultron is on your phone.** Ultron for Android 1.0.12 is out as a test version. **[Download the APK and see what's new](https://github.com/adityadudu45-cmd/Ultron/releases/tag/android-v1.0.12-test)**
+> 🎉 **New: Ultron is on your phone.** Ultron for Android 1.0.12 is out as a test version. **[Download the APK and see what's new](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/tag/android-v1.0.12-test)**
 
 ### 📖 Setup guides: [💻 PC guide](docs/getting-started/voice-assistant.md) · [📱 Android guide](docs/getting-started/android.md)
 
@@ -21,11 +21,11 @@
 
 **18,000+ Android downloads.** The PC version was copied from GitHub by **68,000+ people and computers** in two weeks (GitHub's count, December 2026).
 
-[![Stars](https://img.shields.io/github/stars/adityadudu45-cmd/Ultron?style=social)](https://github.com/adityadudu45-cmd/Ultron/stargazers)
+[![Stars](https://img.shields.io/github/stars/adityadudu45-cmd/Ultron-assistant-?style=social)](https://github.com/adityadudu45-cmd/Ultron-assistant-/stargazers)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)](#on-your-pc-windows)
 [![Android](https://img.shields.io/badge/Android-test%20version%201.0.12-3DDC84)](#on-your-phone-android)
-[![Android downloads](https://img.shields.io/github/downloads/adityadudu45-cmd/Ultron/total?label=Android%20downloads&color=3DDC84)](https://github.com/adityadudu45-cmd/Ultron/releases)
+[![Android downloads](https://img.shields.io/github/downloads/adityadudu45-cmd/Ultron-assistant-/total?label=Android%20downloads&color=3DDC84)](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases)
 [![Price](https://img.shields.io/badge/price-%240-brightgreen)](#is-it-really-free)
 
 **[⚡ Get it](#get-it)** · [What you can say](#what-you-can-say) · [All features](#everything-it-does) · [PC + phone together](#pc-and-phone-together) · [vs. Skydive](#pilot-vs-openai-skydive) · [Privacy](#privacy)
@@ -38,7 +38,7 @@
 
 | 💻 **PC (Windows 10/11)** | 📱 **Phone (Android)** |
 |---|---|
-| 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node.js 22.22+](https://nodejs.org) | 1. Download [`Ultron-1.0.12-test-arm64.apk`](https://github.com/adityadudu45-cmd/Ultron/releases/tag/android-v1.0.12-test) on your phone |
+| 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node.js 22.22+](https://nodejs.org) | 1. Download [`Ultron-1.0.12-test-arm64.apk`](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/tag/android-v1.0.12-test) on your phone |
 | 2. Clone the repo and [install it](#on-your-pc-windows) | 2. Open it and allow the install |
 | 3. Double-click **`Start Ultron.cmd`** | 3. Pick how it thinks: your PC, a free AI key, or Google Gemma on the phone itself |
 | 4. Say **"Ultron, what's the weather?"** | 4. Tap the orb and ask **"What's the weather in Pune?"** |
@@ -123,7 +123,7 @@ You can use either one alone. If you have both, [link them](#pc-and-phone-togeth
 <img src="assets/android-screens.webp" alt="Ultron on Android: the humanoid look, a French menu translated by the camera, a remembered parking spot on a real Pixel 10, the free and paid AI keys, and linking to a PC" width="820">
 </div>
 
-<sub>**This is a test version.** It has run on real Xiaomi, Honor, Samsung, Motorola and Pixel phones. Pilot and the newest fixes still need more of them: [tell us how it goes on yours](https://github.com/adityadudu45-cmd/Ultron/issues/150). There's no Play Store or iPhone version yet.</sub>
+<sub>**This is a test version.** It has run on real Xiaomi, Honor, Samsung, Motorola and Pixel phones. Pilot and the newest fixes still need more of them: [tell us how it goes on yours](https://github.com/adityadudu45-cmd/Ultron-assistant-/issues/150). There's no Play Store or iPhone version yet.</sub>
 
 ---
 
@@ -160,8 +160,8 @@ The link runs over [Tailscale](https://tailscale.com), so only your own devices 
 You need **Windows 10/11**, [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js 22.22+](https://nodejs.org) and a microphone.
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron.git
-cd OpenUltron
+git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
+cd Ultron-assistant-
 uv sync --extra desktop --extra voice --extra ultron-desktop --extra browser
 cd frontend && npx -y npm@11.19.0 install && cd ..
 ```
@@ -174,7 +174,7 @@ Pilot can look at up to 20 screens per request. For longer jobs, tell it to cont
 
 ### On your phone (Android)
 
-1. On the phone, download `Ultron-1.0.12-test-arm64.apk` from the [release page](https://github.com/adityadudu45-cmd/Ultron/releases/tag/android-v1.0.12-test), open it and allow the install. It's a test version, so Android will warn you that it isn't from the Play Store.
+1. On the phone, download `Ultron-1.0.12-test-arm64.apk` from the [release page](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/tag/android-v1.0.12-test), open it and allow the install. It's a test version, so Android will warn you that it isn't from the Play Store.
 2. Choose how Ultron should think: **Link my PC**, **AI key** (free from OpenRouter, NVIDIA or Google), or **On this phone** (Gemma, best with 6 GB of memory or more). You can add the others later.
 3. Tap the orb and talk, or type. The camera button is on the left.
 4. For Pilot, tap the crosshair and allow **Ultron Pilot** in Android's Accessibility settings. It switches itself off after 5 quiet minutes and when the phone locks.
@@ -237,8 +237,8 @@ Full write-up: [SECURITY-ASSESSMENT.md](SECURITY-ASSESSMENT.md). Found a vulnera
 > For a non-interactive / agent-driven setup checklist, see [`docs/getting-started/voice-assistant.md`](docs/getting-started/voice-assistant.md).
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron.git
-cd OpenUltron
+git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
+cd Ultron-assistant-
 uv sync --extra desktop --extra voice --extra ultron-desktop --extra browser --group desktop-native
 cd frontend && npx -y npm@11.19.0 install && cd ..
 ```
@@ -465,7 +465,7 @@ uv sync --extra dev
 uv run pytest tests/ -q
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Most wanted: **testing the Android app on real phones** ([checklist](https://github.com/adityadudu45-cmd/Ultron/issues/150#issuecomment-7962760645)), **Pilot on macOS/Linux**, more instant commands, new wake-word variants, translations, new voices.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Most wanted: **testing the Android app on real phones** ([checklist](https://github.com/adityadudu45-cmd/Ultron-assistant-/issues/150#issuecomment-7962760645)), **Pilot on macOS/Linux**, more instant commands, new wake-word variants, translations, new voices.
 
 ## Roadmap
 
@@ -487,7 +487,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Most wanted: **testing the Android app o
 
 ### If you want AI that works for you and not a subscription, give it a ⭐
 
-[![Star History](https://api.star-history.com/svg?repos=adityadudu45-cmd/Ultron&type=Date)](https://star-history.com/#adityadudu45-cmd/Ultron&Date)
+[![Star History](https://api.star-history.com/svg?repos=adityadudu45-cmd/Ultron-assistant-&type=Date)](https://star-history.com/#adityadudu45-cmd/Ultron-assistant-&Date)
 
 </div>
 

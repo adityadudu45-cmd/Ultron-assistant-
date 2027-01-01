@@ -1,7 +1,7 @@
 # macOS Install
 
 ```bash
-curl -fsSL https://adityadudu45-cmd.github.io/Ultron/install.sh | bash
+curl -fsSL https://adityadudu45-cmd.github.io/Ultron-assistant-/install.sh | bash
 ```
 
 Works on Intel and Apple Silicon. The installer auto-detects your CPU/GPU.

@@ -14,8 +14,8 @@ ollama pull qwen3.5:4b
 ### 2. Install and initialize Ultron
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron.git
-cd OpenUltron
+git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
+cd Ultron-assistant-
 uv sync
 ultron init --preset chat-simple --force
 ```
@@ -113,7 +113,7 @@ The server is OpenAI-compatible, so any client that works with the OpenAI API ca
 ## Using the Desktop App
 
 1. Start the backend: `ultron serve` (or `./scripts/quickstart.sh`)
-2. Download and open the desktop app from the [releases page](https://github.com/adityadudu45-cmd/Ultron/releases)
+2. Download and open the desktop app from the [releases page](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases)
 3. The app connects to `http://localhost:8000` automatically
 
 ## Switching Models

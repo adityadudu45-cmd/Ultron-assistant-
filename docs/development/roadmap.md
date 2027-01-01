@@ -16,9 +16,9 @@ These are the areas where active development is happening and contributions are 
 ## How to Get Involved
 
 1. Browse the workstreams below for an item that interests you
-2. Check if a [GitHub issue](https://github.com/adityadudu45-cmd/Ultron/issues) already exists for it — if not, [open one](https://github.com/adityadudu45-cmd/Ultron/issues/new/choose)
+2. Check if a [GitHub issue](https://github.com/adityadudu45-cmd/Ultron-assistant-/issues) already exists for it — if not, [open one](https://github.com/adityadudu45-cmd/Ultron-assistant-/issues/new/choose)
 3. Comment **"take"** on the issue to get auto-assigned
-4. Read the [Contributing Guide](https://github.com/adityadudu45-cmd/Ultron/blob/main/CONTRIBUTING.md) for development setup and PR process
+4. Read the [Contributing Guide](https://github.com/adityadudu45-cmd/Ultron-assistant-/blob/main/CONTRIBUTING.md) for development setup and PR process
 
 ---
 
@@ -30,8 +30,8 @@ Every item carries a maturity tag:
 
 | Tag | Meaning | Contributor guidance |
 |-----|---------|---------------------|
-| **Ready** | Well-scoped, implementation path is clear | Pick it up — check [issues](https://github.com/adityadudu45-cmd/Ultron/issues) for a spec or write one |
-| **Design Needed** | Concept is clear but needs a spec before code | Start a [design discussion](https://github.com/adityadudu45-cmd/Ultron/discussions) or draft an RFC |
+| **Ready** | Well-scoped, implementation path is clear | Pick it up — check [issues](https://github.com/adityadudu45-cmd/Ultron-assistant-/issues) for a spec or write one |
+| **Design Needed** | Concept is clear but needs a spec before code | Start a [design discussion](https://github.com/adityadudu45-cmd/Ultron-assistant-/discussions) or draft an RFC |
 | **Research-Stage** | Exploratory, needs investigation before designing | Read the relevant papers, prototype, share findings |
 
 ---

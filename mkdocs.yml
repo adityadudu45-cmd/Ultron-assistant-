@@ -1,9 +1,9 @@
 site_name: Ultron
-site_url: https://adityadudu45-cmd.github.io/Ultron/
+site_url: https://adityadudu45-cmd.github.io/Ultron-assistant-/
 site_description: Personal AI, On Personal Devices
 site_author: Ultron Contributors
-repo_url: https://github.com/adityadudu45-cmd/Ultron
-repo_name: adityadudu45-cmd/Ultron
+repo_url: https://github.com/adityadudu45-cmd/Ultron-assistant-
+repo_name: adityadudu45-cmd/Ultron-assistant-
 edit_uri: edit/main/docs/
 
 copyright: Copyright &copy; 2026 Ultron Contributors
@@ -139,7 +139,7 @@ extra:
     index_name: ""   # e.g. "openjarvis"
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/adityadudu45-cmd/Ultron
+      link: https://github.com/adityadudu45-cmd/Ultron-assistant-
 
 nav:
   - Home: index.md

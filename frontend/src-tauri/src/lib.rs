@@ -284,7 +284,7 @@ fn resolve_bin(name: &str) -> String {
     name.to_string()
 }
 
-/// Find the OpenUltron project root (contains pyproject.toml).
+/// Find the Ultron-assistant- project root (contains pyproject.toml).
 /// Checks OPENJARVIS_ROOT env var, the checkout beside the executable,
 /// then walks up from the executable before probing common clone locations.
 fn find_project_root() -> Option<std::path::PathBuf> {
@@ -307,18 +307,18 @@ fn find_project_root() -> Option<std::path::PathBuf> {
     // 3. Fallback: well-known direct paths
     let home = home_dir();
     let direct = [
-        format!("{home}/OpenUltron"),
-        format!("{home}/projects/hazy/OpenUltron"),
-        format!("{home}/projects/OpenUltron"),
-        format!("{home}/src/OpenUltron"),
-        format!("{home}/Documents/OpenUltron"),
-        format!("{home}/Desktop/OpenUltron"),
-        format!("{home}/Developer/OpenUltron"),
-        format!("{home}/dev/OpenUltron"),
-        format!("{home}/Code/OpenUltron"),
-        format!("{home}/code/OpenUltron"),
-        format!("{home}/repos/OpenUltron"),
-        format!("{home}/github/OpenUltron"),
+        format!("{home}/Ultron-assistant-"),
+        format!("{home}/projects/hazy/Ultron-assistant-"),
+        format!("{home}/projects/Ultron-assistant-"),
+        format!("{home}/src/Ultron-assistant-"),
+        format!("{home}/Documents/Ultron-assistant-"),
+        format!("{home}/Desktop/Ultron-assistant-"),
+        format!("{home}/Developer/Ultron-assistant-"),
+        format!("{home}/dev/Ultron-assistant-"),
+        format!("{home}/Code/Ultron-assistant-"),
+        format!("{home}/code/Ultron-assistant-"),
+        format!("{home}/repos/Ultron-assistant-"),
+        format!("{home}/github/Ultron-assistant-"),
     ];
     for p in &direct {
         let path = std::path::PathBuf::from(p);
@@ -327,8 +327,8 @@ fn find_project_root() -> Option<std::path::PathBuf> {
         }
     }
 
-    // 4. Shallow scan: look for OpenUltron one level inside common parent dirs.
-    //    This catches clones like ~/Documents/my-stuff/OpenUltron without
+    // 4. Shallow scan: look for Ultron-assistant- one level inside common parent dirs.
+    //    This catches clones like ~/Documents/my-stuff/Ultron-assistant- without
     //    needing to enumerate every possible intermediate folder.
     let scan_parents = [
         format!("{home}/Documents"),
@@ -346,11 +346,11 @@ fn find_project_root() -> Option<std::path::PathBuf> {
         let parent_path = std::path::PathBuf::from(parent);
         if let Ok(entries) = std::fs::read_dir(&parent_path) {
             for entry in entries.flatten() {
-                let candidate = entry.path().join("OpenUltron");
+                let candidate = entry.path().join("Ultron-assistant-");
                 if candidate.join("pyproject.toml").exists() {
                     return Some(candidate);
                 }
-                // Also check if the entry itself is OpenUltron (case-insensitive match)
+                // Also check if the entry itself is Ultron-assistant- (case-insensitive match)
                 if let Some(name) = entry.file_name().to_str() {
                     if name.eq_ignore_ascii_case("openjarvis")
                         && entry.path().join("pyproject.toml").exists()
@@ -372,8 +372,8 @@ fn project_root_near_executable(exe: &std::path::Path) -> Option<std::path::Path
         return Some(exe_dir.to_path_buf());
     }
 
-    // The Windows installer places the desktop executable in OpenUltron/ and
-    // clones the matching Python backend into OpenUltron/src/.
+    // The Windows installer places the desktop executable in Ultron-assistant-/ and
+    // clones the matching Python backend into Ultron-assistant-/src/.
     let installed_checkout = exe_dir.join("src");
     if installed_checkout.join("pyproject.toml").is_file() {
         return Some(installed_checkout);
@@ -533,7 +533,7 @@ impl Default for SetupStatus {
     fn default() -> Self {
         Self {
             phase: "awaiting_source".into(),
-            detail: "Choose where OpenUltron should run models.".into(),
+            detail: "Choose where Ultron-assistant- should run models.".into(),
             ollama_ready: false,
             server_ready: false,
             model_ready: false,
@@ -887,7 +887,7 @@ fn format_uv_sync_failure(root: &std::path::Path, exit_code: Option<i32>, stderr
 
 /// Strip AppImage-injected environment from a subprocess command (#455).
 ///
-/// When the OpenUltron desktop binary is shipped as an AppImage, the AppImage
+/// When the Ultron-assistant- desktop binary is shipped as an AppImage, the AppImage
 /// runtime sets `LD_LIBRARY_PATH` (and friends) to the extracted-to-/tmp
 /// bundled lib dir. Any child we spawn inherits that env by default — but the
 /// children we spawn (`uv`, `ollama`, `git`) live outside the AppImage and
@@ -923,7 +923,7 @@ fn prepare_subprocess_for_appimage(cmd: &mut tokio::process::Command) {
 fn format_uv_sync_spawn_error(root: &std::path::Path, uv_bin: &str, err: &str) -> String {
     format!(
         "Could not run `uv sync`: {}. Verify uv is installed at \
-         `{}` and the OpenUltron repo is at `{}`.",
+         `{}` and the Ultron-assistant- repo is at `{}`.",
         err,
         uv_bin,
         root.display(),
@@ -1058,7 +1058,7 @@ fn port_owner_hint() -> String {
 fn format_port_unavailable(port: u16, reason: &str) -> String {
     format!(
         "Port {} is not available: {}. Stop the process using that port or \
-         change the OpenUltron port, then relaunch.\n\nTo identify it:\n  {}",
+         change the Ultron-assistant- port, then relaunch.\n\nTo identify it:\n  {}",
         port,
         reason,
         port_owner_hint(),
@@ -1325,14 +1325,14 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             return;
         }
 
-        let target_path = std::path::PathBuf::from(home_dir()).join("OpenUltron");
+        let target_path = std::path::PathBuf::from(home_dir()).join("Ultron-assistant-");
         let clone_target = target_path.display().to_string();
 
         // If the directory exists but is not a valid project, don't overwrite
         if target_path.exists() && !target_path.join("pyproject.toml").exists() {
             let mut s = status.lock().await;
             s.error = Some(format!(
-                "{} exists but is not a valid OpenUltron project. \
+                "{} exists but is not a valid Ultron-assistant- project. \
                  Remove it and relaunch, or set OPENJARVIS_ROOT to the correct path.",
                 clone_target,
             ));
@@ -1341,7 +1341,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
 
         {
             let mut s = status.lock().await;
-            s.detail = "Downloading OpenUltron (first launch)...".into();
+            s.detail = "Downloading Ultron-assistant- (first launch)...".into();
         }
 
         let mut clone_cmd = tokio::process::Command::new(&git_bin);
@@ -1350,7 +1350,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                 "clone",
                 "--depth",
                 "1",
-                "https://github.com/adityadudu45-cmd/Ultron.git",
+                "https://github.com/adityadudu45-cmd/Ultron-assistant-.git",
                 &clone_target,
             ])
             .stdout(std::process::Stdio::null())
@@ -1367,8 +1367,8 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                     let stderr = String::from_utf8_lossy(&output.stderr);
                     let mut s = status.lock().await;
                     s.error = Some(format!(
-                        "Failed to download OpenUltron: {}. \
-                         Clone manually: git clone https://github.com/adityadudu45-cmd/Ultron.git {}",
+                        "Failed to download Ultron-assistant-: {}. \
+                         Clone manually: git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git {}",
                         stderr.trim(),
                         clone_target,
                     ));
@@ -1377,8 +1377,8 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                 Err(e) => {
                     let mut s = status.lock().await;
                     s.error = Some(format!(
-                        "Failed to download OpenUltron: {}. \
-                         Clone manually: git clone https://github.com/adityadudu45-cmd/Ultron.git {}",
+                        "Failed to download Ultron-assistant-: {}. \
+                         Clone manually: git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git {}",
                         e, clone_target,
                     ));
                     return;
@@ -1455,7 +1455,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                         Ok(true) => {
                             let mut s = status.lock().await;
                             s.error = Some(format!(
-                                "An API server is already running on port {}, but OpenUltron cannot securely apply your new inference API key to a server it did not start. Stop that server, then try setup again.",
+                                "An API server is already running on port {}, but Ultron-assistant- cannot securely apply your new inference API key to a server it did not start. Stop that server, then try setup again.",
                                 ULTRON_PORT,
                             ));
                             return;
@@ -1508,7 +1508,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                 s.error = Some(format!(
                     "Port {} is already in use by another service (it answered \
                      /health with HTTP {}). Stop that service or change the \
-                     OpenUltron port, then relaunch.\n\nTo identify it:\n  {}",
+                     Ultron-assistant- port, then relaunch.\n\nTo identify it:\n  {}",
                     ULTRON_PORT,
                     resp.status(),
                     port_owner_hint(),
@@ -1665,7 +1665,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             let mut s = status.lock().await;
             s.error = Some(format!(
                 "Could not start ultron server: {}. \
-                 Make sure uv is installed (https://astral.sh/uv) and the OpenUltron repo is cloned at {}",
+                 Make sure uv is installed (https://astral.sh/uv) and the Ultron-assistant- repo is cloned at {}",
                 e,
                 root.display(),
             ));
@@ -1710,7 +1710,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                     "Ultron server exited (code {}) before becoming ready.\n\n\
                      No stderr output. Check that:\n\
                      1. uv is installed ({})\n\
-                     2. The OpenUltron repo is at {}\n\
+                     2. The Ultron-assistant- repo is at {}\n\
                      3. 'uv sync' completes in that directory",
                     code_str,
                     uv_bin,
@@ -1731,7 +1731,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                 format!(
                     "Ultron server did not become ready within 10 minutes. Check that:\n\
                      1. uv is installed ({})\n\
-                     2. The OpenUltron repo is at {}\n\
+                     2. The Ultron-assistant- repo is at {}\n\
                      3. Run 'uv sync' in that directory",
                     uv_bin,
                     root.display(),
@@ -1794,7 +1794,7 @@ async fn start_backend(
 ) -> Result<(), String> {
     if read_configured_inference_config().is_none() {
         *status.lock().await = SetupStatus::default();
-        return Err("Choose an inference source before starting OpenUltron.".into());
+        return Err("Choose an inference source before starting Ultron-assistant-.".into());
     }
     let b = backend.inner().clone();
     let s = status.inner().clone();
@@ -2006,7 +2006,7 @@ async fn run_ultron_command(args: Vec<String>) -> Result<String, String> {
 
     let mut cmd = tokio::process::Command::new(&uv_bin);
     cmd.args(&cmd_args);
-    // Run from the project root so `uv run ultron` resolves the OpenUltron
+    // Run from the project root so `uv run ultron` resolves the Ultron-assistant-
     // project regardless of the app's launch cwd. In a packaged install the
     // cwd isn't the checkout, so without this `ultron` isn't found and the
     // backend never starts — the UI then shows "Failed to get response"
@@ -2179,7 +2179,7 @@ async fn submit_savings(
 // Cloud API key management
 // ---------------------------------------------------------------------------
 
-const SECURE_KEY_SERVICE: &str = "OpenUltron Cloud Keys";
+const SECURE_KEY_SERVICE: &str = "Ultron-assistant- Cloud Keys";
 // A first-run custom credential is kept in its own secure-storage slot until
 // the managed backend has passed every readiness gate.  In particular, do not
 // overwrite an existing <ENGINE>_API_KEY while setup can still be cancelled.
@@ -3408,7 +3408,7 @@ pub fn run() {
             let health = MenuItemBuilder::with_id("health", "Health: starting...")
                 .enabled(false)
                 .build(app)?;
-            let quit = MenuItemBuilder::with_id("quit", "Quit OpenUltron").build(app)?;
+            let quit = MenuItemBuilder::with_id("quit", "Quit Ultron-assistant-").build(app)?;
 
             let menu = MenuBuilder::new(app)
                 .item(&show)
@@ -3420,7 +3420,7 @@ pub fn run() {
 
             let _tray = TrayIconBuilder::with_id("main")
                 .icon(app.default_window_icon().unwrap().clone())
-                .tooltip("OpenUltron")
+                .tooltip("Ultron-assistant-")
                 .menu(&menu)
                 .on_menu_event(move |app, event| match event.id().as_ref() {
                     "show" => {
@@ -3506,7 +3506,7 @@ pub fn run() {
             get_overlay_conversation,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building OpenUltron Desktop")
+        .expect("error while building Ultron-assistant- Desktop")
         .run(move |_app, event| {
             // Exit, not ExitRequested: macOS's own Quit (Cmd+Q) only sends Exit. And
             // wait for it, or the app is gone before the server has been stopped.
@@ -3597,9 +3597,9 @@ mod tests {
     #[test]
     fn project_root_installed_desktop_finds_checkout_beside_executable() {
         let root = unique_test_root("installed-desktop-root");
-        let install_dir = root.join("localappdata").join("OpenUltron");
+        let install_dir = root.join("localappdata").join("Ultron-assistant-");
         let bundled_checkout = install_dir.join("src");
-        let unrelated_clone = root.join("home").join("OpenUltron");
+        let unrelated_clone = root.join("home").join("Ultron-assistant-");
         std::fs::create_dir_all(&bundled_checkout).unwrap();
         std::fs::create_dir_all(&unrelated_clone).unwrap();
         std::fs::write(bundled_checkout.join("pyproject.toml"), "[project]\n").unwrap();
@@ -3699,7 +3699,7 @@ mod tests {
     #[test]
     fn uv_sync_rust_failure_mentions_toolchain() {
         let msg = format_uv_sync_failure(
-            Path::new("C:\\Users\\me\\OpenUltron"),
+            Path::new("C:\\Users\\me\\Ultron-assistant-"),
             Some(1),
             "maturin failed: linker `link.exe` not found while building openjarvis-rust",
         );
@@ -3712,7 +3712,7 @@ mod tests {
     #[test]
     fn extension_import_failure_names_verification_command() {
         let msg = format_extension_import_failure(
-            Path::new("C:\\Users\\me\\OpenUltron"),
+            Path::new("C:\\Users\\me\\Ultron-assistant-"),
             "ModuleNotFoundError: No module named 'openjarvis_rust'",
         );
         assert!(msg.contains("openjarvis_rust"));
