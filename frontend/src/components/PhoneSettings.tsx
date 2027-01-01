@@ -222,6 +222,31 @@ export function PhoneSettings(p: Props) {
               <span>Speaking speed <output>{s.rate.toFixed(2)}×</output></span>
               <input type="range" min="0.7" max="1.5" step="0.05" value={s.rate} onChange={(e) => update({ rate: Number(e.target.value) })} />
             </label>
+            {!web && (
+              <>
+                <label>
+                  Fish Audio key
+                  <input
+                    value={s.fishKey}
+                    onChange={(e) => update({ fishKey: e.target.value.trim() })}
+                    placeholder="sk-fish-…"
+                    spellCheck={false}
+                    autoCapitalize="none"
+                  />
+                  <small>Ultron’s natural, deep voice, from fish.audio → API keys. Empty: the phone’s own voice.</small>
+                </label>
+                <label>
+                  Fish voice id
+                  <input
+                    value={s.fishVoice}
+                    onChange={(e) => update({ fishVoice: e.target.value.trim() })}
+                    placeholder="optional: a voice from the Fish Voice Library"
+                    spellCheck={false}
+                    autoCapitalize="none"
+                  />
+                </label>
+              </>
+            )}
             <Card>
               <Switch name="Say “Ultron” to start" now="Follow-ups within 30 seconds don’t need it" on={s.wakeWord} onFlip={(on) => update({ wakeWord: on })} />
               {!web && (

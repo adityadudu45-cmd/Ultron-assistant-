@@ -6,6 +6,13 @@ export type Notes = { version: string; items: [title: string, text: string][] };
 
 export const NOTES: Notes[] = [
   {
+    version: '1.0.15',
+    items: [
+      ['Fish Audio voice', 'Settings, Voice and language: paste a Fish Audio key for a natural, deep Ultron voice. Empty: the phone’s own voice.'],
+      ['“Hey Ultron” only', 'Ultron waits idle until it hears “Hey Ultron”, answers, then goes back to waiting.'],
+    ],
+  },
+  {
     version: '1.0.14',
     items: [
       ['“Hey Ultron” with the app open', 'The app now listens for the wake word on screen too, and plays Ultron’s line when it hears it.'],

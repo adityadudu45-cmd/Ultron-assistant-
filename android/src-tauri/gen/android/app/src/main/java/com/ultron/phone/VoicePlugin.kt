@@ -12,6 +12,7 @@ import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import android.media.MediaPlayer
 import android.util.Base64
 import android.webkit.WebView
 import app.tauri.PermissionState
@@ -28,9 +29,14 @@ import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.ReaderException
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeReader
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
+import org.json.JSONObject
 
 @InvokeArg
 class ListenArgs {
@@ -43,6 +49,8 @@ class SpeakArgs {
     var lang: String = "en-US"
     var male: Boolean = true
     var rate: Float = 1f
+    var fishKey: String = "" // Fish Audio: a natural, deep voice (fish.audio API key)
+    var fishVoice: String = "" // its voice id (reference_id); empty = Fish's default voice
 }
 
 @InvokeArg
@@ -74,6 +82,8 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
     @Volatile private var using: Voice? = null
     @Volatile private var onlineAgain = 0L // no internet: leave the online voices alone until then
     private val speaking = ConcurrentHashMap<String, Invoke>()
+    private val fishWork = Executors.newSingleThreadExecutor()
+    private var fishPlayer: MediaPlayer? = null
 
     override fun load(webView: WebView) {
         tts = TextToSpeech(activity) { status ->
@@ -208,6 +218,7 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
 
     /** One sentence. A voice that turns out not to work is left out from then on, and the sentence said again. */
     private fun say(id: String, args: SpeakArgs) {
+        if (args.fishKey.isNotBlank()) return fishSay(id, args)
         val t = tts ?: return
         synchronized(speaking) {
             choose(t, Locale.forLanguageTag(args.lang), args.male)
@@ -215,6 +226,66 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
             sentences[id] = args to using
             if (t.speak(args.text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) failed(id)
         }
+    }
+
+    /**
+     * Fish Audio (api.fish.audio/v1/tts): Ultron's natural, deep voice. Returns mp3 audio; played
+     * with MediaPlayer. Any failure falls back to the phone's own text-to-speech.
+     */
+    private fun fishSay(id: String, args: SpeakArgs) {
+        fishWork.execute {
+            try {
+                val conn = URL("https://api.fish.audio/v1/tts").openConnection() as HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.connectTimeout = 15000
+                conn.readTimeout = 60000
+                conn.doOutput = true
+                conn.setRequestProperty("Authorization", "Bearer " + args.fishKey)
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.setRequestProperty("model", "s3-pro-free")
+                val body = JSONObject().apply {
+                    put("text", args.text)
+                    put("format", "mp3")
+                    if (args.fishVoice.isNotBlank()) put("reference_id", args.fishVoice)
+                }.toString()
+                conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                if (code != 200) {
+                    conn.disconnect()
+                    activity.runOnUiThread { fallbackTts(id, args) }
+                    return@execute
+                }
+                val audio = conn.inputStream.use { it.readBytes() }
+                conn.disconnect()
+                val f = File(activity.cacheDir, "fish-" + id + ".mp3")
+                f.writeBytes(audio)
+                activity.runOnUiThread {
+                    if (!speaking.containsKey(id)) { f.delete(); return@runOnUiThread }
+                    try {
+                        val p = MediaPlayer()
+                        fishPlayer?.release()
+                        fishPlayer = p
+                        p.setDataSource(f.path)
+                        p.setOnCompletionListener { it.release(); if (fishPlayer === it) fishPlayer = null; f.delete(); finish(id) }
+                        p.setOnErrorListener { mp, _, _ -> mp.release(); f.delete(); fallbackTts(id, args); true }
+                        p.prepare()
+                        p.start()
+                    } catch (_: Exception) {
+                        f.delete()
+                        fallbackTts(id, args)
+                    }
+                }
+            } catch (_: Exception) {
+                activity.runOnUiThread { fallbackTts(id, args) }
+            }
+        }
+    }
+
+    /** Fish Audio failed: say it with the phone's own voice instead. */
+    private fun fallbackTts(id: String, args: SpeakArgs) {
+        if (!speaking.containsKey(id)) return finish(id)
+        val a = SpeakArgs().also { it.text = args.text; it.lang = args.lang; it.male = args.male; it.rate = args.rate }
+        say(id, a)
     }
 
     private fun failed(id: String) {
@@ -256,6 +327,7 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
             answer(pending, "") // the page stops waiting too
         }
         tts?.stop()
+        fishPlayer?.stop()
         speaking.values.forEach { it.resolve() }
         speaking.clear()
         invoke.resolve()
@@ -291,6 +363,20 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
     @Command
     fun wakeStop(invoke: Invoke) {
         activity.stopService(Intent(activity, WakeService::class.java))
+        invoke.resolve()
+    }
+
+    /** The app is listening now: the wake service waits (one mic user at a time). */
+    @Command
+    fun wakePause(invoke: Invoke) {
+        WakeService.pause()
+        invoke.resolve()
+    }
+
+    /** The app is done listening: the wake service watches for "Hey Ultron" again. */
+    @Command
+    fun wakeResume(invoke: Invoke) {
+        WakeService.resume()
         invoke.resolve()
     }
 

@@ -3,7 +3,7 @@ import type React from 'react';
 import { useNavigate } from 'react-router';
 import { ChevronDown, Crosshair, Eye, History, LayoutGrid, Mic, MicOff, Send, Settings2, Square, X } from 'lucide-react';
 import { authHeaders, fetchUltronDiagnostics, synthesizeSpeech, transcribeAudio } from '../lib/api';
-import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, wakeAlways, wakeOn, wakeSound as wakeLine, wakeState, type Cam, type PhoneLink } from '../lib/phone';
+import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, wakeAlways, wakeOn, wakePause, wakeResume, wakeSound as wakeLine, wakeState, type Cam, type PhoneLink } from '../lib/phone';
 import { conversation, deleteChat, MAIN, MAX_LINES, newChat, openChat, readChats, renameChat, saveTurn, setLines, switchChat, type ChatLine, type Chats } from '../lib/chats';
 import { drawSphere, fire, makeMesh } from '../lib/neuralSphere';
 import { awake, giveUp, playOut } from '../lib/awake';
@@ -96,6 +96,8 @@ export type Settings = {
   sensitivity: number; // 1 (noisy room) .. 5 (quiet room)
   pauseMs: number; // silence that ends your sentence
   bargeIn: boolean; // talking while Ultron speaks interrupts it
+  fishKey: string; // Fish Audio API key: Ultron's natural, deep voice
+  fishVoice: string; // Fish Audio voice id (reference_id); '' = Fish's default voice
   look: Look; // phone: what Ultron opens with; by voice or the button it changes until you close it
   orb: 'neural' | 'classic'; // neural = v3 particle orb (WebGL), classic = filament web
 };
@@ -117,6 +119,8 @@ const DEFAULTS: Settings = {
   sensitivity: 3,
   pauseMs: 1600,
   bargeIn: true,
+  fishKey: '',
+  fishVoice: '',
   look: 'orb',
   orb: 'neural',
 };
@@ -952,7 +956,7 @@ export function UltronPage() {
       void listenOnce(settingsRef.current.lang).then(
         (said) => {
           if (!phoneEarsRef.current || phaseRef.current !== 'listening') return;
-          if (!said) return resumeRef.current();
+          if (!said) return wakeAlways() ? backToWakeRef.current() : resumeRef.current();
           // The phone's recognizer gives no audio to check: refused while a yes is pending (#81).
           void checkNoAudio().then((v) => {
             if (v.owner) return heardRef.current(said);
@@ -976,6 +980,16 @@ export function UltronPage() {
   }, [go, startRecognition, startEars]);
   resumeRef.current = resume;
 
+  /** Back to waiting for “Hey Ultron”: the app's ears off, the wake service on the mic again. */
+  const backToWake = useCallback(() => {
+    phoneEarsRef.current = false;
+    stopNative();
+    go('idle');
+    wakeResume();
+  }, [go]);
+  const backToWakeRef = useRef(backToWake);
+  backToWakeRef.current = backToWake;
+
   // "Hey Ultron" from the home screen: WakeService.kt heard it, played Ultron's line and opened the
   // app. Its timestamp is newer than the last one handled → start listening at once.
   useEffect(() => {
@@ -988,6 +1002,7 @@ export function UltronPage() {
         if (w.at <= handled) return;
         localStorage.setItem('ultron.wake.at', String(w.at));
         phoneEarsRef.current = true;
+        wakePause(); // the app listens now; the service waits
         resume();
       });
     check();
@@ -1002,23 +1017,6 @@ export function UltronPage() {
   useEffect(() => {
     if (onNativePhone() && wakeAlways()) void wakeOn();
   }, []);
-
-  // "Hey Ultron" with the app on screen: the wake service pauses while the app is visible, so the
-  // app's own ears take over — listening, with the wake word on, until it is said.
-  useEffect(() => {
-    if (!onNativePhone() || !wakeAlways()) return;
-    const arm = () => {
-      if (document.hidden) return;
-      if (!settingsRef.current.wakeWord) update({ wakeWord: true });
-      if (phoneEarsRef.current || phaseRef.current !== 'idle') return;
-      phoneEarsRef.current = true;
-      resume();
-    };
-    arm();
-    document.addEventListener('visibilitychange', arm);
-    return () => document.removeEventListener('visibilitychange', arm);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resume]);
 
   // ----------------------------------------------------------------- speaking
   const playKokoro = useCallback(async (blob: Blob, runId: number) => {
@@ -1048,7 +1046,7 @@ export function UltronPage() {
         // Hindi needs a Hindi voice: an English one mangles it
         const hindi = isHindi(text);
         // Android's WebView has no speechSynthesis: the phone's own voice instead.
-        if (onNativePhone()) return void speakNative(text, hindi ? 'hi-IN' : s.lang, isMaleVoice(s.kokoroVoice), s.rate).catch(() => undefined).then(resolve);
+        if (onNativePhone()) return void speakNative(text, hindi ? 'hi-IN' : s.lang, isMaleVoice(s.kokoroVoice), s.rate, s.fishKey, s.fishVoice).catch(() => undefined).then(resolve);
         if (!HAS_BROWSER_VOICE) return resolve(); // the reply is still on screen
         const u = new SpeechSynthesisUtterance(text);
         const v = hindi ? speechSynthesis.getVoices().find((x) => x.lang === 'hi-IN') : pickBrowserVoice(s.browserVoice);
@@ -1481,9 +1479,11 @@ export function UltronPage() {
       markSpoke();
       setAwakeUntil(awakeRef.current);
       abortRef.current = null;
-      resume();
+      // With “Hey Ultron” on, the reply ends the listening: back to idle, waiting for the wake word.
+      if (onNativePhone() && wakeAlways()) backToWake();
+      else resume();
     },
-    [go, keepChats, orbBeat, playBrowser, playKokoro, relink, resume, say],
+    [backToWake, go, keepChats, orbBeat, playBrowser, playKokoro, relink, resume, say],
   );
 
   /** Speak a server event (fired reminder, morning brief) without asking the model. */
@@ -1703,7 +1703,11 @@ export function UltronPage() {
       resume();
     } else if (onNativePhone()) {
       phoneEarsRef.current = !phoneEarsRef.current;
-      if (!phoneEarsRef.current) stopNative();
+      if (phoneEarsRef.current) wakePause();
+      else {
+        stopNative();
+        wakeResume();
+      }
       resume();
     } else if (streamRef.current) stopMic();
     else void startMic();

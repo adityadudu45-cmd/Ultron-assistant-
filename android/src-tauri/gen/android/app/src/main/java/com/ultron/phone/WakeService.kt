@@ -71,7 +71,7 @@ class WakeService : Service() {
         }
         startForegroundNow()
         on = true
-        if (!appVisible) listen()
+        if (!suspended) listen()
         return START_STICKY
     }
 
@@ -121,9 +121,9 @@ class WakeService : Service() {
     }
 
     private fun listen() {
-        if (!on || appVisible) return
+        if (!on || suspended) return
         main.post {
-            if (!on || appVisible) return@post
+            if (!on || suspended) return@post
             try {
                 recognizer?.destroy()
             } catch (_: Exception) {
@@ -152,8 +152,8 @@ class WakeService : Service() {
     }
 
     private fun restart(delay: Long) {
-        if (!on || appVisible) return
-        main.postDelayed({ if (on && !appVisible) listen() }, delay)
+        if (!on || suspended) return
+        main.postDelayed({ if (on && !suspended) listen() }, delay)
     }
 
     private fun text(b: Bundle?): String =
@@ -178,7 +178,7 @@ class WakeService : Service() {
         } catch (_: Exception) {
         }
         // the app now listens itself; if it didn't come to the front, listen again
-        main.postDelayed({ if (on && !appVisible) listen() }, 8000L)
+        main.postDelayed({ if (on && !suspended) listen() }, 8000L)
     }
 
     private fun playGreeting() = WakeSound.play(this)
@@ -191,8 +191,9 @@ class WakeService : Service() {
         const val ACTION_STOP = "com.ultron.phone.WAKE_STOP"
         private val WAKE = Regex("""\b(ultron|ultrons|ultran|altron|alltron|all tron|ul tron|ultra on)\b""", RegexOption.IGNORE_CASE)
 
+        /** The app's own ears are on: the service waits until they finish. */
         @Volatile
-        var appVisible = false
+        var suspended = false
 
         @Volatile
         private var instance: WakeService? = null
@@ -201,13 +202,15 @@ class WakeService : Service() {
 
         fun lastAt(c: Context): Long = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(AT, 0L)
 
-        /** The app is on screen now: its own ears take over. */
+        /** The app is listening now: the service waits. */
         fun pause() {
+            suspended = true
             instance?.stopListening()
         }
 
-        /** The app went away: listen for "Hey Ultron" again. */
+        /** The app is done listening: watch for "Hey Ultron" again. */
         fun resume() {
+            suspended = false
             instance?.listen()
         }
     }

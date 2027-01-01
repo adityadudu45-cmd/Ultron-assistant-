@@ -223,8 +223,8 @@ export async function listenOnce(lang: string): Promise<string> {
   return r?.text ?? '';
 }
 
-export async function speakNative(text: string, lang: string, male: boolean, rate: number): Promise<void> {
-  await invoke('plugin:ultronvoice|speak', { text, lang, male, rate });
+export async function speakNative(text: string, lang: string, male: boolean, rate: number, fishKey = '', fishVoice = ''): Promise<void> {
+  await invoke('plugin:ultronvoice|speak', { text, lang, male, rate, fishKey, fishVoice });
 }
 
 export function stopNative(): void {
@@ -241,6 +241,10 @@ export const wakeOff = (): Promise<void> => invoke('plugin:ultronvoice|wakeStop'
 export const wakeSound = (): void => {
   void invoke('plugin:ultronvoice|wakeSound').catch(() => undefined);
 };
+/** The app is listening now: the wake service waits (one microphone user at a time). */
+export const wakePause = (): void => void invoke('plugin:ultronvoice|wakePause').catch(() => undefined);
+/** The app is done listening: the wake service watches for "Hey Ultron" again. */
+export const wakeResume = (): void => void invoke('plugin:ultronvoice|wakeResume').catch(() => undefined);
 export const wakeState = (): Promise<{ on: boolean; at: number }> =>
   invoke<{ on: boolean; at: number }>('plugin:ultronvoice|wakeState').then((r) => r, () => ({ on: false, at: 0 }));
 
