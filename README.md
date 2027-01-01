@@ -493,6 +493,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Most wanted: **testing the Android app o
 
 ---
 
+## Sponsor Ultron
+
+Ultron is free and will stay free. If it saves you time, a ⭐ on GitHub helps others find it, and a sponsorship keeps the work going.
+
+[![Sponsor Ultron](https://img.shields.io/badge/Sponsor-Ultron-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adityadudu45-cmd)
+
+---
+
 ## Credits: OpenJarvis
 
 Open Ultron would not exist without **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis)**, created and owned by the **[open-jarvis](https://github.com/open-jarvis)** organization and developed at Stanford's **[Hazy Research](https://hazyresearch.stanford.edu/)** and **[Scaling Intelligence Lab](https://scalingintelligence.stanford.edu/)** ([Stanford SAIL](https://ai.stanford.edu/)), as part of the [Intelligence Per Watt](https://www.intelligence-per-watt.ai/) research initiative.
