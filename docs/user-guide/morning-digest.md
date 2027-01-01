@@ -7,8 +7,8 @@ A personalized daily briefing that collects data from your connected services, s
 ### 1. Install and set up Ultron
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 uv sync --extra dev
 ```
 

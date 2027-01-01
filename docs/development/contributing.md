@@ -18,8 +18,8 @@ contribute code to Ultron.
 ### Clone and Install
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 uv sync --extra dev
 ```
 

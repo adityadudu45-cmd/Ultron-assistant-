@@ -283,7 +283,7 @@ export async function warmGemma(link: PhoneLink): Promise<void> {
 }
 export const gemmaGet = (): Promise<void> => invoke('plugin:ultronbrain|gemmaget');
 export const gemmaDelete = (): Promise<void> => invoke('plugin:ultronbrain|gemmadelete');
-const REPO = 'https://github.com/adityadudu45-cmd/Ultron-assistant-';
+const REPO = 'https://github.com/adityadudu45-cmd/Ultron';
 /** The pages the web app opens itself; the same addresses as PAGES in BrainPlugin.kt. */
 const WEB_PAGES = { star: REPO, problem: `${REPO}/issues/new`, privacy: `${REPO}#privacy` };
 export async function openKeyPage(page: Provider | 'star' | 'problem' | 'releases' | 'privacy' | 'credits'): Promise<void> {

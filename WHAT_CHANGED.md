@@ -1,6 +1,6 @@
 # What changed in this build
 
-Three things were added to Ultron-assistant- for Android, on top of the source you sent:
+Three things were added to Ultron for Android, on top of the source you sent:
 
 1. **Device tier — the phone sets itself up from its RAM and storage.**
 2. **A self-improving loop — an outcome log, a learned route order, and suggestions.**

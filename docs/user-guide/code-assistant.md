@@ -7,8 +7,8 @@ An orchestrator agent with code execution, file I/O, and shell access. It can wr
 ### 1. Install and initialize
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 uv sync --extra dev
 ultron init --preset code-assistant --force
 ```

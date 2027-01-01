@@ -281,8 +281,8 @@ COMPARISON_HTML = """\
     <div class="cta-sub">Install Ultron and run AI locally
       with zero API costs.</div>
     <div class="code-block">
-      <code>git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-&& cd Ultron-assistant- && uv sync</code>
+      <code>git clone https://github.com/adityadudu45-cmd/Ultron.git
+&& cd Ultron && uv sync</code>
       <button class="copy-btn" id="copy-btn">Copy</button>
     </div>
   </div>
@@ -425,7 +425,7 @@ tpcSlider.addEventListener('input', updateCalc);
 // -- Copy button --
 document.getElementById('copy-btn').addEventListener('click', () => {
   const cmd = 'git clone https://github.com/adityadudu45-cmd/'
-    + 'Ultron-assistant-.git && cd Ultron-assistant- && uv sync';
+    + 'Ultron.git && cd Ultron && uv sync';
   navigator.clipboard.writeText(cmd).then(() => {
     const btn = document.getElementById('copy-btn');
     btn.textContent = 'Copied!';

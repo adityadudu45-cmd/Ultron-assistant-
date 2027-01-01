@@ -204,7 +204,7 @@ export function OptInModal({ onClose }: OptInModalProps) {
             Your name and savings are public; email is not displayed.
           </p>
           <a
-            href="https://adityadudu45-cmd.github.io/Ultron-assistant-/telemetry/"
+            href="https://adityadudu45-cmd.github.io/Ultron/telemetry/"
             target="_blank"
             rel="noreferrer"
             className="inline-block underline mt-1"

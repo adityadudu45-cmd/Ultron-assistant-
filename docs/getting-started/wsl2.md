@@ -18,7 +18,7 @@ Then open the Ubuntu (or Debian) shell that gets installed.
 ## Install Ultron
 
 ```bash
-curl -fsSL https://adityadudu45-cmd.github.io/Ultron-assistant-/install.sh | bash
+curl -fsSL https://adityadudu45-cmd.github.io/Ultron/install.sh | bash
 ```
 
 About 3 minutes. Type `ultron` to start.

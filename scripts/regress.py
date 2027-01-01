@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / ".regress-baseline.txt"  # local only (.git/info/exclude)
-REPO = "adityadudu45-cmd/Ultron-assistant-"
+REPO = "adityadudu45-cmd/Ultron"
 API, HUD = "http://127.0.0.1:8001", "http://localhost:5174"
 PY = str(ROOT / ".venv" / "Scripts" / "python.exe")
 problems: list[str] = []
@@ -76,7 +76,7 @@ def ask(q: str) -> str:
 
 
 def ci() -> None:
-    print("CI (Ultron-assistant- main)")
+    print("CI (Ultron main)")
     r = run(
         [
             "gh",

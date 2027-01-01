@@ -206,11 +206,11 @@ def test_hotwords_reach_the_model_only_when_set(monkeypatch):
         monkeypatch.delenv("ULTRON_STT_HOTWORDS", raising=False)
         backend.transcribe(b"x")
         assert "hotwords" not in mock_model.transcribe.call_args.kwargs
-        monkeypatch.setenv("ULTRON_STT_HOTWORDS", " Ultron-assistant-, OmniRoute ")
+        monkeypatch.setenv("ULTRON_STT_HOTWORDS", " Ultron, OmniRoute ")
         backend.transcribe(b"x")
         assert (
             mock_model.transcribe.call_args.kwargs["hotwords"]
-            == "Ultron-assistant-, OmniRoute"
+            == "Ultron, OmniRoute"
         )
 
 

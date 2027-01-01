@@ -9,7 +9,7 @@ search:
 
 Setting up a phone instead? See the [Android setup guide](android.md).
 
-This guide provides the official, self-contained setup path for running Ultron-assistant-'s PC voice assistant (desktop orb, wake word, speech-to-text, text-to-speech, and HUD). Every step uses non-interactive commands so both developers and automated setup agents can execute them directly from this repository without relying on third-party setup guides.
+This guide provides the official, self-contained setup path for running Ultron's PC voice assistant (desktop orb, wake word, speech-to-text, text-to-speech, and HUD). Every step uses non-interactive commands so both developers and automated setup agents can execute them directly from this repository without relying on third-party setup guides.
 
 ---
 
@@ -29,8 +29,8 @@ This guide provides the official, self-contained setup path for running Ultron-a
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 ```
 
 ---
@@ -143,7 +143,7 @@ curl -fsS http://127.0.0.1:8000/health
 
 ## Fix a problem
 
-See [Troubleshooting](https://github.com/adityadudu45-cmd/Ultron-assistant-#troubleshooting) in the README, or run `uv run ultron doctor`.
+See [Troubleshooting](https://github.com/adityadudu45-cmd/Ultron#troubleshooting) in the README, or run `uv run ultron doctor`.
 
 ---
 

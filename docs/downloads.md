@@ -17,7 +17,7 @@ processing happens on your local machine — the app connects to the backend you
 !!! info "Backend required"
     Start the backend before opening the desktop app. The quickstart script handles everything:
     ```bash
-    git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git && cd Ultron-assistant-
+    git clone https://github.com/adityadudu45-cmd/Ultron.git && cd Ultron
     ./scripts/quickstart.sh
     ```
 
@@ -25,15 +25,15 @@ processing happens on your local machine — the app connects to the backend you
 
 | Platform | Download | Notes |
 |----------|----------|-------|
-| macOS (Universal) | [:material-download: **Ultron.dmg**](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/latest/download/Ultron_universal.dmg) | Apple Silicon + Intel |
-| Windows (x64) | [:material-download: **Ultron-setup.exe**](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/latest/download/Ultron_x64-setup.exe) | Windows 10+ |
-| Windows (ARM64) | [:material-download: **Ultron-arm64-setup.exe**](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/latest/download/Ultron_arm64-setup.exe) | Windows 11 on ARM |
-| Linux (DEB) | [:material-download: **Ultron.deb**](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/latest/download/Ultron_amd64.deb) | Ubuntu, Debian |
-| Linux (RPM) | [:material-download: **Ultron.rpm**](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/latest/download/Ultron_x86_64.rpm) | Fedora, RHEL |
-| Linux (AppImage) | [:material-download: **Ultron.AppImage**](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases/latest/download/Ultron_amd64.AppImage) | Any distro |
+| macOS (Universal) | [:material-download: **Ultron.dmg**](https://github.com/adityadudu45-cmd/Ultron/releases/latest/download/Ultron_universal.dmg) | Apple Silicon + Intel |
+| Windows (x64) | [:material-download: **Ultron-setup.exe**](https://github.com/adityadudu45-cmd/Ultron/releases/latest/download/Ultron_x64-setup.exe) | Windows 10+ |
+| Windows (ARM64) | [:material-download: **Ultron-arm64-setup.exe**](https://github.com/adityadudu45-cmd/Ultron/releases/latest/download/Ultron_arm64-setup.exe) | Windows 11 on ARM |
+| Linux (DEB) | [:material-download: **Ultron.deb**](https://github.com/adityadudu45-cmd/Ultron/releases/latest/download/Ultron_amd64.deb) | Ubuntu, Debian |
+| Linux (RPM) | [:material-download: **Ultron.rpm**](https://github.com/adityadudu45-cmd/Ultron/releases/latest/download/Ultron_x86_64.rpm) | Fedora, RHEL |
+| Linux (AppImage) | [:material-download: **Ultron.AppImage**](https://github.com/adityadudu45-cmd/Ultron/releases/latest/download/Ultron_amd64.AppImage) | Any distro |
 
 !!! tip "All releases"
-    Browse all versions on the [GitHub Releases](https://github.com/adityadudu45-cmd/Ultron-assistant-/releases) page.
+    Browse all versions on the [GitHub Releases](https://github.com/adityadudu45-cmd/Ultron/releases) page.
 
 ### macOS: "app is damaged" fix
 
@@ -70,8 +70,8 @@ The backend (Ollama, Python API server, inference) runs separately on your machi
 ### Build from source
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-/frontend
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron/frontend
 npm install
 npm run tauri build
 ```
@@ -88,8 +88,8 @@ your machine and the frontend connects via `localhost`.
 ### One-command setup
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 ./scripts/quickstart.sh
 ```
 
@@ -108,8 +108,8 @@ If you prefer to run each step yourself:
 === "Step 1: Clone and install"
 
     ```bash
-    git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-    cd Ultron-assistant-
+    git clone https://github.com/adityadudu45-cmd/Ultron.git
+    cd Ultron
     uv sync --extra desktop
     cd frontend && npm install && cd ..
     ```
@@ -155,8 +155,8 @@ programmatically. Every feature is accessible from the terminal.
 ### Install
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 uv sync
 ```
 
@@ -203,8 +203,8 @@ For programmatic access, the `Ultron` class provides a high-level sync API.
 ### Install
 
 ```bash
-git clone https://github.com/adityadudu45-cmd/Ultron-assistant-.git
-cd Ultron-assistant-
+git clone https://github.com/adityadudu45-cmd/Ultron.git
+cd Ultron
 uv sync
 ```
 

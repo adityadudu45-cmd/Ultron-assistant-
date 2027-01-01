@@ -30,7 +30,7 @@ For unattended installs, consent explicitly with `--analytics` or decline with
 `--no-analytics`:
 
 ```bash
-curl -fsSL https://adityadudu45-cmd.github.io/Ultron-assistant-/install.sh | bash -s -- --analytics
+curl -fsSL https://adityadudu45-cmd.github.io/Ultron/install.sh | bash -s -- --analytics
 # Or: ... | bash -s -- --no-analytics
 ultron init --analytics
 # Or: ultron init --no-analytics

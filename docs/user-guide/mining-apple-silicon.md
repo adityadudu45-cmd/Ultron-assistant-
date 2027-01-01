@@ -152,7 +152,7 @@ Session
 | `maturin build` complains about `tikv-jemallocator` | macOS SDK too old | Update macOS / Xcode |
 
 For anything not on this list, capture `~/.openjarvis/logs/mining/` and open
-an issue at https://github.com/adityadudu45-cmd/Ultron-assistant-/issues.
+an issue at https://github.com/adityadudu45-cmd/Ultron/issues.
 
 ## What changes in v2 / v3
 

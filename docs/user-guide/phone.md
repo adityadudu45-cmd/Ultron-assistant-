@@ -1,7 +1,7 @@
 # Phone web app
 
 Your PC serves a web app that turns a phone into a remote control for Ultron. Use it on
-an iPhone, or on an Android phone without the [Android app](https://github.com/adityadudu45-cmd/Ultron-assistant-/blob/main/android/README.md).
+an iPhone, or on an Android phone without the [Android app](https://github.com/adityadudu45-cmd/Ultron/blob/main/android/README.md).
 The PC does the work: its models, tools, files and history stay there. When the PC is off
 or out of reach, the web app can't answer.
 

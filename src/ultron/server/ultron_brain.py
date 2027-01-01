@@ -459,7 +459,7 @@ _WMO = {
 
 # Named so a lookup says who asked; Nominatim's policy asks for a real one.
 _WEATHER_UA = (
-    "Ultron/1.0 (weather lookup; +https://github.com/adityadudu45-cmd/Ultron-assistant-)"
+    "Ultron/1.0 (weather lookup; +https://github.com/adityadudu45-cmd/Ultron)"
 )
 # Nominatim allows at most one request a second per app, so back-to-back
 # "weather in X" questions are spaced out rather than answered sooner.

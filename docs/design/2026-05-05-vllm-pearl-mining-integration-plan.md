@@ -2740,7 +2740,7 @@ def _detect_hardware() -> HardwareInfo:
 def mine() -> None:
     """Pearl PoUW mining commands.
 
-    See https://adityadudu45-cmd.github.io/Ultron-assistant-/user-guide/mining/ for the
+    See https://adityadudu45-cmd.github.io/Ultron/user-guide/mining/ for the
     full guide.
     """
 
