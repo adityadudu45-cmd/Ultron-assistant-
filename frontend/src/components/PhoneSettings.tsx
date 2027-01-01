@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, AudioLines, ChevronRight, CircleHelp, ExternalLink, KeyRound, MessageSquareText, Monitor, Palette, Smartphone, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, AudioLines, ChevronRight, CircleHelp, ExternalLink, Heart, KeyRound, MessageSquareText, Monitor, Palette, Smartphone, type LucideIcon } from 'lucide-react';
 import { cloudNames, errorText, openKeyPage } from '../lib/brain';
 import { describe as describePhone, deviceProfile, specOf, tier, type DeviceProfile } from '../lib/device';
 import { bestRoutes, clearOutcomes, readOutcomes, type Outcome } from '../lib/outcomes';
@@ -15,7 +15,7 @@ import { UpdateRow, type UpdateState } from './PhoneUpdate';
  * Settings on the phone, laid out like Android's own: a short menu with the current value under
  * each name, every topic on its own page, and "About and help" last. The PC keeps its drawer.
  */
-export type SettingsPage = 'menu' | 'ai' | 'gemma' | 'other' | 'pc' | 'voice' | 'talk' | 'look' | 'about' | 'help' | 'notes' | 'device';
+export type SettingsPage = 'menu' | 'ai' | 'gemma' | 'other' | 'pc' | 'voice' | 'talk' | 'look' | 'support' | 'about' | 'help' | 'notes' | 'device';
 const PARENT: Partial<Record<SettingsPage, SettingsPage>> = { gemma: 'ai', other: 'ai', help: 'about', notes: 'about' };
 /** Where "back" goes; null closes Settings. */
 export const pageBefore = (page: SettingsPage): SettingsPage | null => (page === 'menu' ? null : PARENT[page] ?? 'menu');
@@ -29,6 +29,7 @@ const TITLES: Record<SettingsPage, string> = {
   voice: 'Voice and language',
   talk: 'Conversation',
   look: 'Look and theme',
+  support: 'Support Ultron',
   about: 'About and help',
   help: 'What you can say',
   notes: 'What’s new',
@@ -144,6 +145,9 @@ export function PhoneSettings(p: Props) {
               <Row icon={AudioLines} name="Voice and language" now={`${voiceName}, ${LANGS[s.lang]}`} onClick={() => go('voice')} />
               <Row icon={MessageSquareText} name="Conversation" now={`${s.replyStyle === 'short' ? 'Short' : 'Detailed'} replies${s.callMe ? `, calls you ${s.callMe}` : ''}`} onClick={() => go('talk')} />
               <Row icon={Palette} name="Look and theme" now={`${LOOKS.find(([l]) => l === lookOf(s))?.[1]}, ${p.accents[s.accent].label}`} onClick={() => go('look')} />
+            </Card>
+            <Card>
+              <Row icon={Heart} name="Support Ultron" now="Want premium of Ultron? Help me build an advanced model" onClick={() => go('support')} />
             </Card>
             <Card>
               <Row icon={CircleHelp} name="About and help" now={web ? 'What you can say, privacy, source code' : found ? `Version ${found} is ready for you` : `Version ${version}`} dot={!!found} onClick={() => go('about')} />
@@ -316,6 +320,19 @@ export function PhoneSettings(p: Props) {
         {page === 'device' && <DevicePage profile={profile} />}
 
 
+        {page === 'support' && (
+          <>
+            <h3>Want premium of Ultron?</h3>
+            <p className="jv-hint">Help me build an advanced model of Ultron. Every coffee and sponsorship goes straight into it.</p>
+            <Links
+              from={[
+                ['coffee', 'Buy me a coffee', 'buymeacoffee.com/adityamilan'],
+                ['sponsor', 'Sponsor on GitHub', 'github.com/sponsors/adityadudu45-cmd'],
+              ]}
+            />
+            <p className="jv-hint">Ultron stays free for everyone. Thank you for helping.</p>
+          </>
+        )}
         {page === 'about' && (
           <>
             {!web && <UpdateRow s={p.updates} />}

@@ -6,6 +6,12 @@ export type Notes = { version: string; items: [title: string, text: string][] };
 
 export const NOTES: Notes[] = [
   {
+    version: '1.0.16',
+    items: [
+      ['Support Ultron', 'Settings → Support Ultron: want premium of Ultron? Help me build an advanced model of Ultron — a coffee or a GitHub sponsorship.'],
+    ],
+  },
+  {
     version: '1.0.15',
     items: [
       ['Fish Audio voice', 'Settings, Voice and language: paste a Fish Audio key for a natural, deep Ultron voice. Empty: the phone’s own voice.'],

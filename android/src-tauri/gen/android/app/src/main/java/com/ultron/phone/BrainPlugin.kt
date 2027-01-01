@@ -468,6 +468,8 @@ class BrainPlugin(private val activity: Activity) : Plugin(activity) {
             "releases" to "https://github.com/adityadudu45-cmd/Ultron/releases",
             "privacy" to "https://github.com/adityadudu45-cmd/Ultron#privacy",
             "credits" to "https://github.com/adityadudu45-cmd/Ultron/blob/main/android/CREDITS.md",
+            "coffee" to "https://www.buymeacoffee.com/adityamilan",
+            "sponsor" to "https://github.com/sponsors/adityadudu45-cmd",
         )
         // Gemma 4 E2B (Apache 2.0), text and pictures, pinned to one published version.
         const val MODEL_URL = "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm"
