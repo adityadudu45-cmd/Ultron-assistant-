@@ -192,7 +192,8 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
         val voice = chosen[key] ?: find(t, locale, male)?.also { if (!it.isNetworkConnectionRequired) chosen[key] = it }
         using = voice?.takeIf { t.setVoice(it) == TextToSpeech.SUCCESS }
         val sex = if (using != null) male else runCatching { t.voice?.name }.getOrNull()?.let { VoiceRules.isMale(it) }
-        t.setPitch(if (sex == male) 1f else if (male) 0.75f else 1.2f)
+        // Ultron's voice is deep: a little below the engine's own pitch when the male voice speaks.
+        t.setPitch(if (sex == male) 0.8f else if (male) 0.75f else 1.2f)
     }
 
     private fun find(t: TextToSpeech, locale: Locale, male: Boolean): Voice? {
@@ -258,6 +259,48 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
         speaking.values.forEach { it.resolve() }
         speaking.clear()
         invoke.resolve()
+    }
+
+    /** "Hey Ultron" from the home screen: WakeService.kt listens in the background until this is stopped. */
+    @Command
+    fun wakeStart(invoke: Invoke) {
+        if (getPermissionState("microphone") != PermissionState.GRANTED) {
+            requestPermissionForAlias("microphone", invoke, "wakeAnswered")
+            return
+        }
+        startWake()
+        invoke.resolve()
+    }
+
+    @PermissionCallback
+    private fun wakeAnswered(invoke: Invoke) {
+        if (getPermissionState("microphone") == PermissionState.GRANTED) {
+            startWake()
+            invoke.resolve()
+        } else {
+            invoke.reject("Microphone permission denied")
+        }
+    }
+
+    private fun startWake() {
+        val i = Intent(activity, WakeService::class.java)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) activity.startForegroundService(i)
+        else activity.startService(i)
+    }
+
+    @Command
+    fun wakeStop(invoke: Invoke) {
+        activity.stopService(Intent(activity, WakeService::class.java))
+        invoke.resolve()
+    }
+
+    /** on: the service is listening. at: when "Hey Ultron" was last heard (0 = never). */
+    @Command
+    fun wakeState(invoke: Invoke) {
+        val out = JSObject()
+        out.put("on", WakeService.isOn())
+        out.put("at", WakeService.lastAt(activity).toDouble())
+        invoke.resolve(out)
     }
 
     @Command

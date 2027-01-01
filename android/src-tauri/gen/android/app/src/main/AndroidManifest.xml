@@ -9,6 +9,11 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- "Wake me at 7": hands it to your clock app. Android grants this without asking. -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- "Hey Ultron" from the home screen (WakeService.kt): a foreground service with the microphone. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Android 13+: its "listening" notification is shown only after this is allowed. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Updates (UpdatePlugin.kt): lets Ultron open Android's installer for its own new version. Android asks you each time. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
@@ -56,6 +61,12 @@
             <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/pilot" />
         </service>
+
+        <!-- "Hey Ultron" while the app is closed: off until you switch it on in Settings, Voice and language. -->
+        <service
+            android:name=".WakeService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
 
         <!-- "Read my notifications": off until you allow it on Android's own page. Only Android can start it. -->
         <service

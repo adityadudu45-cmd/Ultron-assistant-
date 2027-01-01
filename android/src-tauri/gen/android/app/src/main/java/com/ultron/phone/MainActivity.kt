@@ -19,4 +19,17 @@ class MainActivity : TauriActivity() {
       insets
     }
   }
+
+  // "Hey Ultron" (WakeService.kt) listens only while the app is not on screen: the app has its own ears.
+  override fun onResume() {
+    super.onResume()
+    WakeService.appVisible = true
+    WakeService.pause()
+  }
+
+  override fun onPause() {
+    super.onPause()
+    WakeService.appVisible = false
+    WakeService.resume()
+  }
 }

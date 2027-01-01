@@ -231,6 +231,32 @@ export function stopNative(): void {
   void invoke('plugin:ultronvoice|stop').catch(() => undefined);
 }
 
+// ------------------------------------------- "Hey Ultron" from the home screen
+// WakeService.kt (Android) listens for the wake word in the background, plays Ultron's line and
+// opens the app. on: the service is listening. at: when it last heard "Hey Ultron" (0 = never).
+
+export const wakeOn = (): Promise<void> => invoke('plugin:ultronvoice|wakeStart').then(() => undefined, () => undefined);
+export const wakeOff = (): Promise<void> => invoke('plugin:ultronvoice|wakeStop').then(() => undefined, () => undefined);
+export const wakeState = (): Promise<{ on: boolean; at: number }> =>
+  invoke<{ on: boolean; at: number }>('plugin:ultronvoice|wakeState').then((r) => r, () => ({ on: false, at: 0 }));
+
+/** The switch in Settings, Voice and language: listen for "Hey Ultron" while the app is closed. */
+export const wakeAlways = (): boolean => {
+  try {
+    return localStorage.getItem('ultron.wakeAlways') === '1';
+  } catch {
+    return false;
+  }
+};
+export function setWakeAlways(on: boolean): void {
+  try {
+    localStorage.setItem('ultron.wakeAlways', on ? '1' : '0');
+  } catch {
+    /* private mode: the switch still works for this run */
+  }
+  void (on ? wakeOn() : wakeOff());
+}
+
 /** The text of a QR code in the camera's picture, or ''. Only the middle square is read. */
 export async function readQr(v: HTMLVideoElement): Promise<string> {
   const side = Math.min(v.videoWidth, v.videoHeight);

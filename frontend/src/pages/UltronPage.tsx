@@ -3,7 +3,7 @@ import type React from 'react';
 import { useNavigate } from 'react-router';
 import { ChevronDown, Crosshair, Eye, History, LayoutGrid, Mic, MicOff, Send, Settings2, Square, X } from 'lucide-react';
 import { authHeaders, fetchUltronDiagnostics, synthesizeSpeech, transcribeAudio } from '../lib/api';
-import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, type Cam, type PhoneLink } from '../lib/phone';
+import { cameraCommand, checkLink, dropQueue, fetchHistory, hub, hudListening, isSynced, listenOnce, loadLink, localModel, logTurn, LOOK_SAID, askedLook, lookCommand, onNativePhone, onPhone, onWebPhone, saveLink, setupLink, shownLook, speakNative, stopNative, wakeAlways, wakeOn, wakeState, type Cam, type PhoneLink } from '../lib/phone';
 import { conversation, deleteChat, MAIN, MAX_LINES, newChat, openChat, readChats, renameChat, saveTurn, setLines, switchChat, type ChatLine, type Chats } from '../lib/chats';
 import { drawSphere, fire, makeMesh } from '../lib/neuralSphere';
 import { awake, giveUp, playOut } from '../lib/awake';
@@ -975,6 +975,33 @@ export function UltronPage() {
     if (settingsRef.current.ears === 'whisper' || onWebPhone() || !startRecognition()) startEars();
   }, [go, startRecognition, startEars]);
   resumeRef.current = resume;
+
+  // "Hey Ultron" from the home screen: WakeService.kt heard it, played Ultron's line and opened the
+  // app. Its timestamp is newer than the last one handled → start listening at once.
+  useEffect(() => {
+    if (!onNativePhone()) return;
+    let stop = false;
+    const check = () =>
+      void wakeState().then((w) => {
+        if (stop || !w.at) return;
+        const handled = Number(localStorage.getItem('ultron.wake.at') || 0);
+        if (w.at <= handled) return;
+        localStorage.setItem('ultron.wake.at', String(w.at));
+        phoneEarsRef.current = true;
+        resume();
+      });
+    check();
+    const id = window.setInterval(check, 1200);
+    return () => {
+      stop = true;
+      window.clearInterval(id);
+    };
+  }, [resume]);
+
+  // The switch in Settings (Voice and language): keep the wake service listening after a restart.
+  useEffect(() => {
+    if (onNativePhone() && wakeAlways()) void wakeOn();
+  }, []);
 
   // ----------------------------------------------------------------- speaking
   const playKokoro = useCallback(async (blob: Blob, runId: number) => {

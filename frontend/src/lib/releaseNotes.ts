@@ -6,6 +6,13 @@ export type Notes = { version: string; items: [title: string, text: string][] };
 
 export const NOTES: Notes[] = [
   {
+    version: '1.0.13',
+    items: [
+      ['“Hey Ultron” from the home screen', 'Turn it on in Settings, Voice and language. Ultron listens in the background, says “Yes, boss. I am here in your serve.” and opens, listening.'],
+      ['A deeper voice', 'Ultron speaks in a deeper tone, like its own voice.'],
+    ],
+  },
+  {
     version: '1.0.12',
     items: [
       ['Saved chats', 'Open the chat at the top right to start a new one, switch, rename or delete. Each chat remembers only itself.'],

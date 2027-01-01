@@ -4,7 +4,7 @@ import { cloudNames, errorText, openKeyPage } from '../lib/brain';
 import { describe as describePhone, deviceProfile, specOf, tier, type DeviceProfile } from '../lib/device';
 import { bestRoutes, clearOutcomes, readOutcomes, type Outcome } from '../lib/outcomes';
 import { suggestions } from '../lib/learnedRouter';
-import { onWebPhone, type PhoneLink } from '../lib/phone';
+import { onWebPhone, setWakeAlways, wakeAlways as readWakeAlways, type PhoneLink } from '../lib/phone';
 import { NOTES, type Notes } from '../lib/releaseNotes';
 import type { Settings } from '../pages/UltronPage';
 import { OtherAi, PhoneLinkSettings, WebLinkSettings } from './PhoneLink';
@@ -98,6 +98,13 @@ export function PhoneSettings(p: Props) {
   useEffect(() => {
     void deviceProfile().then(setProfile);
   }, []);
+
+  // "Hey Ultron" while the app is closed: WakeService.kt listens in the background.
+  const [wakeAlways, setWakeAlwaysOn] = useState(() => readWakeAlways());
+  const flipWakeAlways = (on: boolean) => {
+    setWakeAlwaysOn(on);
+    setWakeAlways(on);
+  };
 
   const clouds = cloudNames(link);
   const version = p.updates.mine.split('-')[0];
@@ -204,6 +211,14 @@ export function PhoneSettings(p: Props) {
             </label>
             <Card>
               <Switch name="Say “Ultron” to start" now="Follow-ups within 30 seconds don’t need it" on={s.wakeWord} onFlip={(on) => update({ wakeWord: on })} />
+              {!web && (
+                <Switch
+                  name="“Hey Ultron” from the home screen"
+                  now="Listens in the background; a notification stays up"
+                  on={wakeAlways}
+                  onFlip={flipWakeAlways}
+                />
+              )}
             </Card>
           </>
         )}
