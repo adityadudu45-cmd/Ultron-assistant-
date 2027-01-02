@@ -6,6 +6,13 @@ export type Notes = { version: string; items: [title: string, text: string][] };
 
 export const NOTES: Notes[] = [
   {
+    version: '1.0.17',
+    items: [
+      ['Who made you', '“Who created you?” is answered at once, with no AI call: I was created by Mr. Aditya.'],
+      ['Faster answers', 'The checks before the AI are asked together now, so the reply starts sooner.'],
+    ],
+  },
+  {
     version: '1.0.16',
     items: [
       ['Support Ultron', 'Settings → Support Ultron: want premium of Ultron? Help me build an advanced model of Ultron — a coffee or a GitHub sponsorship.'],

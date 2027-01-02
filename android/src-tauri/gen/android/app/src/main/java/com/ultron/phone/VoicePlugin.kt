@@ -246,6 +246,8 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
                 val body = JSONObject().apply {
                     put("text", args.text)
                     put("format", "mp3")
+                    // lowest latency: speech starts as soon as the first words are ready
+                    put("latency", "low")
                     if (args.fishVoice.isNotBlank()) put("reference_id", args.fishVoice)
                 }.toString()
                 conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }

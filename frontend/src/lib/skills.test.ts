@@ -9,7 +9,7 @@ vi.mock('@tauri-apps/api/core', () => ({
 }));
 
 import { askedLook } from './phone';
-import { facts, memoryCommand, HANDS_NOTE, HANDS_SAID, memoryNote, readNews, readResults, recitesHands, wants } from './skills';
+import { facts, identityAnswer, memoryCommand, HANDS_NOTE, HANDS_SAID, memoryNote, readNews, readResults, recitesHands, wants } from './skills';
 
 beforeEach(() => {
   const kept = new Map<string, string>();
@@ -119,4 +119,10 @@ it('says one sentence when the AI reads the note out, before any of it is spoken
   expect(full).toBe(HANDS_SAID);
   expect(askedLook(full)).toBeNull();
   expect(recitesHands('I can’t open apps from here, but Pilot can.')).toBe(false);
+});
+
+it('answers who made it with no AI call', () => {
+  for (const q of ['Who created you?', 'hey ultron who made you', 'Who is your creator?', 'who built Ultron']) expect(identityAnswer(q)).toBe('I was created by Mr. Aditya.');
+  expect(identityAnswer('who are you?')).toBe('I am Ultron, an AI assistant created by Mr. Aditya.');
+  expect(identityAnswer('what is the time')).toBeNull();
 });

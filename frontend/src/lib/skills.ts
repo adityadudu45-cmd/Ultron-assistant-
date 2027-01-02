@@ -19,6 +19,22 @@ const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{M}\p{N}]+
 // What Ultron remembers goes to your AI with each question, so these never get in.
 const SECRET = /\b(passwords?|passcode|pin|otp|cvv|card number)\b|पासवर्ड|पिन|(?:\d[ -]?){12,}/iu;
 
+/** "Who made you?": answered here, with no AI call — instant, and always the same words. */
+export function identityAnswer(said: string): string | null {
+  const text = said.trim().replace(/^(?:(?:hey|ok|okay)\s+)?(?:ultron[\s,.!]+)?(?:please\s+)?/i, '').replace(/[\s.!?]+$/, '').toLowerCase();
+  if (!text || text.length > 90) return null;
+  if (
+    /\bwho (?:created|made|built|developed|designed|programmed|coded|invented) (?:you|ultron)\b/.test(text) ||
+    /^who (?:is|was) (?:your|ur) (?:creator|maker|developer|builder|owner|author|founder)\b/.test(text) ||
+    /^(?:who|what) (?:is|was) the (?:creator|maker|developer|author|founder) of ultron\b/.test(text) ||
+    /\bwho (?:is|was) (?:your|ur) (?:creator|maker)\b/.test(text)
+  )
+    return 'I was created by Mr. Aditya.';
+  if (/^(?:who|what) are you\b/.test(text) || /^what(?:'s| is) your name\b/.test(text) || /^introduce yourself\b/.test(text))
+    return 'I am Ultron, an AI assistant created by Mr. Aditya.';
+  return null;
+}
+
 /** "Remember that …", "what do you remember", "forget …": done here, no AI. Null when it is something else. */
 export function memoryCommand(said: string): string | null {
   const text = said.trim().replace(/^(?:(?:hey|ok|okay)\s+)?(?:ultron[\s,.!]+)?(?:please\s+)?/i, '').replace(/[\s.!?]+$/, '');

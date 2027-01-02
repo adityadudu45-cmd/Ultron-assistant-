@@ -32,7 +32,7 @@ import { intentClass, learnedOrder } from '../lib/learnedRouter';
 import { recordOutcome } from '../lib/outcomes';
 import { fly, handsOff, pilotState, whenPilotReady } from '../lib/pilot';
 import { lessons, parseTask, runTask } from '../lib/teach';
-import { facts, HANDS_NOTE, HANDS_SAID, memoryCommand, memoryNote, recitesHands } from '../lib/skills';
+import { facts, HANDS_NOTE, HANDS_SAID, identityAnswer, memoryCommand, memoryNote, recitesHands } from '../lib/skills';
 import { PhoneVision } from '../components/PhoneVision';
 import { IN_APP, VisionMode, visionFrame } from '../components/VisionMode';
 import { OrbParams, PARAM_INDEX, demoFrame, resolveOrbState, splitStatusFrames, type BrainErrorDetail, type Effort, type OrbEvent, type OrbState } from '../lib/orbStates';
@@ -113,7 +113,7 @@ const DEFAULTS: Settings = {
   model: 'ultron-free',
   replyStyle: 'short',
   callMe: 'sir',
-  creator: '',
+  creator: 'Mr. Aditya',
   autoListen: false,
   wakeWord: false,
   sensitivity: 3,
@@ -208,7 +208,7 @@ function systemPrompt(s: Settings, brief = false): string {
 }
 
 function cleanForSpeech(text: string, creator = ''): string {
-  const by = creator ? `created by ${creator}` : 'created by my creator';
+  const by = creator ? `created by ${creator}` : 'created by Mr. Aditya';
   return text
     .replace(/<think>[\s\S]*?(<\/think>|$)/g, '')
     // ponytail: Nemotron ignores persona prompts (verified against NVIDIA's API
@@ -1119,9 +1119,12 @@ export function UltronPage() {
         return go('idle');
       }
       // Your notifications; also the yes or no to a reply, so before anything else.
-      const noticed = onNativePhone() && !visionRef.current ? await noticeCommand(text, isSynced()) : null;
       // A task you taught comes first: its name may read like a command ("open YouTube and…").
-      const known = onNativePhone() && !noticed ? await lessons() : [];
+      // Both are asked at once: two round trips before the answer become one.
+      const noticedAsk: Promise<string | null> =
+        onNativePhone() && !visionRef.current ? noticeCommand(text, isSynced()) : Promise.resolve(null);
+      const knownAsk: Promise<Awaited<ReturnType<typeof lessons>>> = onNativePhone() ? lessons() : Promise.resolve([]);
+      const [noticed, known] = await Promise.all([noticedAsk, knownAsk]);
       const task = onNativePhone() && !noticed ? parseTask(text, known.map((l) => l.name)) : null;
       if (task && (task.do === 'learn' || task.do === 'replay')) {
         const state = await pilotState();
@@ -1135,7 +1138,9 @@ export function UltronPage() {
       if (newLook) setLook(newLook);
       const routine = onNativePhone() && !task && !newLook && !noticed ? await routineCommand(text, () => runId === runIdRef.current) : null;
       const command = onNativePhone() && !task && !newLook && !noticed && !routine ? parseCommand(text, isSynced()) : null;
+      const identity = identityAnswer(text);
       const did =
+        identity ||
         noticed ||
         (task && (await runTask(task, known, abort.signal))) ||
         (newLook && LOOK_SAID[newLook]) ||
